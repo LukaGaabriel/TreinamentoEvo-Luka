@@ -1,0 +1,45 @@
+<div style="padding: 20px;">
+  <h2>Funcionários do Departamento</h2>
+  
+  <div style="margin-bottom: 15px;">
+    <button routerLink="/departamentos" style="padding: 10px; cursor: pointer; border: 1px solid #ccc; background-color: white; border-radius: 4px; margin-right: 10px;">
+      ← Voltar
+    </button>
+
+    <button [routerLink]="['/departamentos', departamentoId, 'funcionarios', 'novo']" style="padding: 10px; cursor: pointer; background-color: #4CAF50; color: white; border: none; border-radius: 4px;">
+  + Novo Funcionário
+</button>
+  </div>
+
+  <table border="1" cellpadding="10" style="width: 100%; text-align: left; border-collapse: collapse;">
+    <thead style="background-color: #e3f2fd;">
+      <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>RG</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (func of funcionarios; track func.id) {
+        <tr>
+          <td>{{ func.id }}</td>
+          <td>{{ func.nome }}</td>
+          <td>{{ func.rg }}</td>
+          <td>
+        <button (click)="deletar(func.id)" style="color: red; cursor: pointer;">
+        Deletar
+        </button>    
+        <button [routerLink]="['/departamentos', departamentoId, 'funcionarios', 'editar', func.id]" style="margin-right: 10px; cursor: pointer;">
+  Editar
+</button>      
+    </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="4" style="text-align: center;">Nenhum funcionário encontrado neste departamento.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

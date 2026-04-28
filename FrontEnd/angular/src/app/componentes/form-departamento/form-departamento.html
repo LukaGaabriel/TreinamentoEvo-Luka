@@ -1,0 +1,22 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+  <h2>Cadastrar Novo Departamento</h2>
+  <hr>
+
+  <div style="margin-bottom: 15px; margin-top: 15px;">
+    <label>Nome do Departamento:</label><br>
+    <input type="text" [(ngModel)]="departamento.nome" placeholder="Ex: Recursos Humanos" style="padding: 8px; width: 300px; margin-top: 5px;">
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <label>Sigla:</label><br>
+    <input type="text" [(ngModel)]="departamento.sigla" placeholder="Ex: RH" style="padding: 8px; width: 150px; margin-top: 5px;">
+  </div>
+
+  <button (click)="salvar()" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; cursor: pointer; margin-right: 10px; border-radius: 4px;">
+    Salvar
+  </button>
+  
+  <button routerLink="/departamentos" style="padding: 10px 20px; cursor: pointer; border: 1px solid #ccc; background-color: white; border-radius: 4px;">
+    Cancelar
+  </button>
+</div>

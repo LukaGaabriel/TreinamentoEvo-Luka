@@ -1,0 +1,21 @@
+<div style="padding: 20px;">
+  <h2>Cadastrar Novo Funcionário</h2>
+
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; margin-bottom: 5px;">Nome do Funcionário:</label>
+    <input type="text" [(ngModel)]="funcionario.nome" placeholder="Ex: João da Silva" style="padding: 8px; width: 100%; max-width: 400px; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <div style="margin-bottom: 15px;">
+    <label style="display: block; margin-bottom: 5px;">RG:</label>
+    <input type="text" [(ngModel)]="funcionario.rg" placeholder="Ex: 12.345.678-9" style="padding: 8px; width: 100%; max-width: 400px; border: 1px solid #ccc; border-radius: 4px;">
+  </div>
+
+  <button (click)="salvar()" style="padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; margin-right: 10px;">
+    Salvar
+  </button>
+
+  <button [routerLink]="['/departamentos', funcionario.departamentoId, 'funcionarios']" style="padding: 10px 20px; background-color: #f44336; color: white; border: none; border-radius: 4px; cursor: pointer;">
+    Cancelar
+  </button>
+</div>
